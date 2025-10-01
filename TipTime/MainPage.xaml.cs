@@ -41,8 +41,6 @@
             Math.Floor(valorPorcentagem);
             return (valorPorcentagem);
 
-
-
         }
 
         private void RoundUpBtn_Clicked(object sender, EventArgs e)
