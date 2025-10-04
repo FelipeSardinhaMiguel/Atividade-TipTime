@@ -37,17 +37,22 @@
 
         private void RoundDownBtn_Clicked(object sender, EventArgs e)
         {
-            decimal valorPorcentagem = Convert.ToDecimal(PorcentagemSlider.Value);
+            /*decimal valorPorcentagem = Convert.ToDecimal(PorcentagemSlider.Value);
             Math.Floor(valorPorcentagem);
-            return (valorPorcentagem);
+            PorcentagemGorjetaLabel = valorPorcentagem;*/
+
+            decimal valorRedondo = Convert.ToDecimal(ValorTotalLabel.Text);
+            valorRedondo = Math.Floor(valorRedondo);
+            ValorTotalLabel.Text = Convert.ToString(valorRedondo);
 
         }
 
         private void RoundUpBtn_Clicked(object sender, EventArgs e)
         {
-            decimal valorPorcentagem = Convert.ToDecimal(PorcentagemSlider.Value);
-            Math.Ceiling(valorPorcentagem);
-            return (valorPorcentagem);
+            decimal valorRedondo = Convert.ToDecimal(ValorTotalLabel.Text);
+            valorRedondo = Math.Ceiling(valorRedondo);
+            ValorTotalLabel.Text = Convert.ToString(valorRedondo);
+            
         }
 
         private void PorcentagemSlider_ValueChanged(object sender, ValueChangedEventArgs e)
@@ -62,7 +67,7 @@
                 ValorGorjetaLabel.Text = Gorjeta.ToString("c");
                 double ValorFinal = Gorjeta + ValorTotal;
                 ValorTotalLabel.Text = $"{ValorFinal}";
-                PorcentagemGorjetaLabel.Text = Convert.ToString(PorcentagemGorjetaLabel.Value);
+                PorcentagemGorjetaLabel.Text = Convert.ToString(PorcentagemSlider.Value);
                 
             }
 
